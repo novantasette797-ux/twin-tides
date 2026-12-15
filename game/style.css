@@ -121,10 +121,12 @@ header button { width: 48px; padding: 0; font-size: 15px }
   user-select: none;
 }
 footer {
-  padding-top: 17px;
+  padding: 14px 24px 0;
   text-align: center;
   color: #c3deef;
-  min-height: 40px;
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 44px;
 }
 dialog {
   background: #142948;

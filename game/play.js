@@ -10,12 +10,29 @@ const expedition = (() => {
     counter: find("#left"), dial: find(".gauge div"), lamps: find("#pearls")
   };
   const itinerary = [
-    [2,3,1,6,7],
-    [0,3,1,4,2,8],
-    [0,9,1,3,5,8,2]
+    [2,3,1,6,7,0,4,5,8,9],
+    [0,3,1,4,2,8,5,6,7,9],
+    [0,9,1,3,5,8,2,4,6,7]
+  ];
+  const tales = [
+    ["the captain winked","the hat badge got promoted",
+     "the bowtie became a striped tie","a goldfish slipped away",
+     "the pink fish lost its stripe","the tail spot faded",
+     "someone inked an anchor on the whale","a pink shell washed away",
+     "the pearl rolled off","a sparkle went out"],
+    ["the pirate found his eyepatch","a tooth went missing",
+     "a coin turned into a pearl","the chest lock went round",
+     "the teal fish lost its stripe","a sparkle went out",
+     "the shell bleached white","a bubble popped",
+     "the pearl rolled off","a sparkle went out"],
+    ["the tentacle bow got tied up","the flower lost two petals",
+     "the starfish blushed pink","the pink fish lost its stripe",
+     "the pearl rolled off","the moon filled up",
+     "a sparkle went out","a spot vanished from her arm",
+     "the golden shell sank","her freckles rearranged"]
   ];
   const guidance = "Click a difference on either side   •   H for hints   •   P to pause";
-  const duration = 90000;
+  const duration = 150000;
   let trip, dive, soundOn = true, synth;
 
   function playNotes(frequencies) {
@@ -50,6 +67,7 @@ const expedition = (() => {
       const pick = Math.trunc(Math.random() * n);
       [deck[pick], deck[n-1]] = [deck[n-1], deck[pick]];
     }
+    if (plan.length >= deck.length) return deck;
     const chosen = deck.slice(0, plan.length);
     if (chosen.every(id => plan.includes(id))) chosen[0] = deck.at(-1);
     return chosen;
@@ -70,7 +88,7 @@ const expedition = (() => {
     active = choose(index);
     dive = {
       index, phase: "search", pending: new Set(active), credit: 2,
-      deadline: performance.now() + duration, calls: 0, hint: null
+      deadline: performance.now() + duration, calls: 0, hint: null, found: []
     };
     find("#route").textContent = "DIVE 0" + (index + 1) + " / 03";
     find(".location h2").textContent = atlas[index].title;
@@ -87,7 +105,9 @@ const expedition = (() => {
     });
     ui.clue.disabled = dive.credit === 0 || !!dive.hint || !count;
     ui.clue.textContent = "✦ Hint × " + dive.credit;
-    ui.message.textContent = count === 1 ? "One more find to finish this dive!" : guidance;
+    ui.message.textContent = dive.found.length
+      ? "Found so far: " + dive.found.join("  ·  ")
+      : count === 1 ? "One more find to finish this dive!" : guidance;
   }
   function readClock() {
     if (dive.phase !== "search") return;
@@ -162,9 +182,9 @@ const expedition = (() => {
     setTimeout(() => {
       playNotes([523,659,784,1046]);
       if (dive.index === atlas.length - 1) {
-        showCard("18 OF 18 FOUND","Reef explored!",
+        showCard("30 OF 30 FOUND","Reef explored!",
           trip.points + " points earned. Hints used: " + trip.hints +
-          ". Misses: " + trip.misses + ". Try a new set of changes in each picture.",
+          ". Misses: " + trip.misses + ". Shuffle and hunt them in a new order.",
           "Shuffle & play again");
       } else {
         showCard("DIVE " + (dive.index+1) + " COMPLETE",points + " points",
@@ -195,6 +215,7 @@ const expedition = (() => {
       return;
     }
     if (!dive.pending.delete(hit)) return;
+    dive.found.push(tales[dive.index][hit]);
     if (dive.hint?.id === hit) retireHint();
     circleFind(targets[hit]);
     report();
