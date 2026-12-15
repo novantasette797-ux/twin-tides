@@ -16,6 +16,13 @@ const atlas = (() => {
   }
   function captain() {
     const blue = "#60bcfa";
+    const tie = line("M-9 -9 H9 L17 24 L0 39 L-17 24Z",rose)
+      + line("M-10 1 L9 -6 L11 1 L-12 10Z M-14 19 L13 9 L15 16 L-13 27Z",milk,0)
+      + line("M-15 -19 H15 L9 -4 H-9Z",rose);
+    const badge = line("M-16 -15 H16 V0 Q15 12 0 19 Q-15 12 -16 0Z",honey,3)
+      + line("M-9 -3 L0 4 L9 -3","none",4);
+    const anchor = spot(0,-15,5,blue,5,4)
+      + line("M0 -10 V17 M-9 -5 H9 M-17 4 Q0 30 17 4 M-17 12 V4 L-9 6 M17 12 V4 L9 6");
     const tail = line("M371 224 Q444 255 441 192 Q384 164 417 117 Q464 123 462 166 Q480 123 523 133 Q523 192 476 194 Q483 291 387 303Z",blue)
       + line("M419 130 Q450 145 452 175 M505 144 Q479 156 474 174","none",4,"#c1f7ff");
     const body = line("M150 224 C151 95 336 70 388 184 Q421 247 465 214 Q470 293 359 327 C257 363 136 323 150 224Z",blue)
@@ -31,15 +38,15 @@ const atlas = (() => {
       art: tail + body + at(263,117,hat,1,-10) + at(212,221,eye)
         + at(263,231,smile) + at(195,245,cheek) + at(332,245,cheek)
         + at(79,116,minnow(rose,false),.59,9) + at(40,149,minnow(honey,true),.46)
-        + at(388,364,bubbles(2)),
+        + at(388,364,bubbles(2)) + at(108,351,seaStar(honey)),
       details: [
         detail(315,221,21,eye,blink),
-        detail(263,117,19,at(0,0,seaStar(honey),.59),rivet),
-        detail(271,293,40,pennant(rose),pennant(lagoon)),
+        detail(263,117,19,at(0,0,seaStar(honey),.59),at(0,0,badge,1,-10)),
+        detail(271,293,40,pennant(rose),tie),
         detail(118,69,37,at(0,0,minnow(honey,true),1.1,-8)),
         detail(469,58,26,at(0,0,minnow(rose,true,-1),.8),at(0,0,minnow(rose,false,-1),.8)),
         detail(432,160,15,spot(0,0,8,milk)),
-        detail(108,351,30,seaStar(honey),seaStar(lagoon)),
+        detail(367,215,23,anchor),
         detail(443,408,27,at(0,0,scallop(rose),1,-12)),
         detail(238,390,15,pearl),
         detail(363,56,17,sparkle(.93))
@@ -51,33 +58,39 @@ const atlas = (() => {
       + line("M185 341 H411 M188 368 H408","none",3)
       + line("M168 292 H426 V321 H168Z",honey)
       + series(2,i => at(213+i*170,354,line("M-11 -32 H11 V35 H-11Z",honey)
-          + at(0,-18,rivet) + at(0,19,rivet)))
-      + line("M270 303 H325 V350 H270Z","#ffc752") + spot(298,320,8,pen)
-      + line("M298 321 V338","none",7);
+          + at(0,-18,rivet) + at(0,19,rivet)));
+    const keyhole = spot(0,-6,8,pen) + line("M0 -5 V11","none",7);
+    const square = line("M-27 -23 H27 V23 H-27Z",honey) + keyhole;
+    const round = spot(0,0,25,honey,25,4) + keyhole;
+    const patch = line("M-19 -32 Q-3 -5 27 15","none",6)
+      + line("M-22 -14 Q0 -20 22 -14 V1 C22 29 -22 29 -22 1Z",pen)
+      + line("M-13 -7 L-6 -8","none",3,milk);
+    const teeth = count => series(count,i => at(15*(i-(count-1)/2),0,
+      line("M-7 -7 H7 V4 Q7 10 0 10 Q-7 10 -7 4Z","white",3)));
     const spikes = series(22,i => at(299,187,
       line("M-16 -95 Q-5 -116 0 -135 Q14 -114 19 -92Z","#ff884f"),1,i*360/22));
     const fins = line("M191 191 C133 142 105 203 137 219 Q171 240 203 213Z M409 190 C484 146 478 232 434 222 L398 210Z","#ff8855")
       + line("M139 192 L166 202 M449 190 L429 201","none",3);
     const fish = spot(299,187,111,honey,109,5)
       + spot(299,224,90,"#fff1bd",69)
-      + at(246,179,eye) + at(352,179,eye)
+      + at(246,179,eye)
       + at(228,208,cheek) + at(368,208,cheek)
-      + spot(299,197,17,"#ff8968",12,4) + line("M289 197 H309")
+      + spot(299,207,24,"#ff8968",16,4) + spot(299,207,19,pen,11)
       + line("M198 143 Q261 93 397 137 Q375 69 296 70 Q222 72 198 143Z",rose)
       + line("M211 117 Q153 101 166 68 Q201 61 219 102 Q191 46 237 39 Q252 88 218 118Z",rose);
     const coin = spot(0,0,16,honey,14,3) + spot(0,0,10,"#ed8f34",9) + sparkle(.48);
     return {
       title: "Sunset Salvage",
       art: timber + fins + spikes + fish
+        + at(299,95,seaStar(milk),.74,-8)
         + series(10,i => at(182+i*26,290+8*Math.sin(i*2),coin,1,i*8))
         + at(115,118,bubbles(3)) + at(404,399,coin)
         + at(525,112,minnow(honey,false,-1),.6,11),
       details: [
-        detail(300,96,22,at(0,0,seaStar(milk),.7),at(0,0,scallop(milk),.66)),
-        detail(299,245,25,series(3,i => spot(i*16-16,i%2*9,5,"#e89641")),
-          series(2,i => spot(i*32-16,0,5,"#e89641"))),
+        detail(352,179,33,eye,patch),
+        detail(299,206,22,teeth(2),teeth(1)),
         detail(148,339,20,coin,pearl),
-        detail(296,323,17,spot(0,0,10,rose,10,3)),
+        detail(298,326,34,square,round),
         detail(459,57,23,at(0,0,minnow(lagoon,true,-1),.8),at(0,0,minnow(lagoon,false,-1),.8)),
         detail(80,208,18,sparkle(1.1)),
         detail(460,414,24,scallop(rose),scallop(milk)),
@@ -95,29 +108,30 @@ const atlas = (() => {
       + line("M201 148 Q216 116 240 110","none",9,"#ffe1fb")
       + at(246,186,eye) + at(354,186,eye) + at(300,195,smile)
       + at(230,208,cheek) + at(370,208,cheek);
-    function flower(tint) {
-      return series(5,i => at(0,0,spot(0,-17,10,tint,14,3),1,72*i)) + rivet;
+    function flower(tint,count = 5) {
+      return series(count,i => at(0,0,spot(0,-17,10,tint,14,3),1,360*i)) + rivet;
     }
     const moon = line("M12 -25 Q-7 4 22 18 Q-8 38 -24 8 Q-34 -25 12 -25Z",milk,3);
     return {
       title: "Midnight Bloom",
       art: series(6,i => at(214+i*34,226,strand(i%2?lagoon:rose),i%2?.87:1.08))
-        + bell + at(117,188,moon) + at(363,91,flower(lagoon),.96,15)
-        + at(395,110,flower(rose),.59) + at(508,142,minnow(violet,false,-1),.58)
+        + bell + at(395,110,flower(rose),.59) + at(508,142,minnow(violet,false,-1),.58)
         + at(142,399,flower(rose),.8) + at(377,421,flower(lagoon),.72)
-        + series(5,i => at(279+i*22,138-12*Math.sin(i),spot(0,0,5,milk)))
         + series(7,i => at(54+i*77,28+(i*79)%43,sparkle(.55))),
       details: [
-        detail(314,325,17,spot(0,0,11,honey,11,3),spot(0,0,11,rose,11,3)),
-        detail(363,91,15,spot(0,0,9,honey,9,3),spot(0,0,9,violet,9,3)),
+        detail(323,309,28,at(0,0,pennant(honey),.65,12),
+          at(0,0,line("M-14 -12 H14 V12 H-14Z",honey) + line("M-10 6 L10 -6"),1,12)),
+        detail(363,91,31,at(0,0,flower(lagoon),.96,15),at(0,0,flower(lagoon,3),.96,15)),
         detail(463,247,22,at(0,0,seaStar(honey),.78),at(0,0,seaStar(rose),.78)),
         detail(130,79,23,at(0,0,minnow(rose,true),.83),at(0,0,minnow(rose,false),.83)),
         detail(98,354,18,pearl),
-        detail(119,180,15,sparkle(.76)),
+        detail(117,188,28,moon,spot(0,0,26,milk,26,3)),
         detail(433,366,16,sparkle(.9)),
         detail(204,256,18,spot(0,0,9,milk,9,3)),
         detail(255,405,19,at(0,0,scallop(honey),.78)),
-        detail(461,85,14,at(0,0,bubbles(1)))
+        detail(300,127,39,
+          series(3,i => spot(29*(i-1),i===1?-6:2,8,milk)),
+          line("M-37 7 L-19 -9 L0 7 L19 -9 L37 7","none",9,milk))
       ]
     };
   }

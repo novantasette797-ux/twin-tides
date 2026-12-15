@@ -9,7 +9,11 @@ const expedition = (() => {
     action: find("#advance"), clue: find("#help"), clock: find("#clock"),
     counter: find("#left"), dial: find(".gauge div"), lamps: find("#pearls")
   };
-  const itinerary = [[3,2,0,6,7], [0,2,1,4,6,8], [0,2,1,3,5,8,9]];
+  const itinerary = [
+    [2,3,1,6,7],
+    [0,3,1,4,2,8],
+    [0,9,1,3,5,8,2]
+  ];
   const guidance = "Click a difference on either side   •   H for hints   •   P to pause";
   const duration = 90000;
   let trip, dive, soundOn = true, synth;
@@ -127,7 +131,7 @@ const expedition = (() => {
   function suggest() {
     if (dive.phase !== "search" || ui.clue.disabled) return;
     const available = [...dive.pending];
-    const id = available[(dive.calls++ + 1) % available.length];
+    const id = available[dive.calls++ % available.length];
     const {x,y} = targets[id];
     const ring = '<circle r="72" fill="#ffdf4730" stroke="#fff697" stroke-dasharray="11 6" stroke-width="6"/>';
     dive.hint = {
