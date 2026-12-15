@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Twin Tides • Spot the Difference</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <main>
+      <header>
+        <h1>
+          <svg viewBox="0 0 74 54">
+            <path
+              d="M8 20 Q36 -10 66 20"
+              fill="none"
+              stroke="#ffcb47"
+              stroke-width="7"
+            />
+            <rect x="3" y="13" width="68" height="35" rx="16" fill="#55efbc" />
+            <g fill="#252349" stroke="#151333" stroke-width="3">
+              <circle cx="21" cy="30" r="12" />
+              <circle cx="53" cy="30" r="12" />
+            </g>
+            <path
+              stroke="white"
+              stroke-width="4"
+              stroke-linecap="round"
+              d="M17 30 l4 -5 M49 30 l4 -5"
+            /></svg
+          >Twin <i>Tides</i>
+        </h1>
+        <div class="level">
+          <small id="stage"></small><strong id="title"></strong>
+        </div>
+        <button id="sound" aria-label="Toggle sound" title="Sound (M)"></button>
+        <button id="pause" aria-label="Pause" title="Pause (P)">Ⅱ</button>
+      </header>
+      <section>
+        <div class="status">
+          <b id="left" aria-live="polite"></b>
+          <div id="pips"></div>
+        </div>
+        <div class="clock">
+          <span id="time"></span>
+          <div class="track"><div id="bar"></div></div>
+        </div>
+        <button id="hint" title="Hint (H)"></button>
+      </section>
+      <article>
+        <svg viewBox="0 0 600 470"></svg><svg viewBox="0 0 600 470"></svg>
+      </article>
+      <footer id="note"></footer>
+    </main>
+    <dialog>
+      <small id="tag"></small>
+      <h2></h2>
+      <p></p>
+      <button id="advance"></button>
+    </dialog>
+    <script src="reef.js"></script>
+    <script src="dives.js"></script>
+    <script src="play.js"></script>
+  </body>
+</html>
